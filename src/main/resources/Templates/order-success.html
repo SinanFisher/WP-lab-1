@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narudžba Potvrđena</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            background: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 600px;
+        }
+
+        .success-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #059669;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .message {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .order-summary {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .summary-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .summary-value {
+            color: #333;
+        }
+
+        .status-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+<div class="success-container">
+    <div class="success-icon">✅</div>
+
+    <h1>Narudžba Uspješno Kreirana!</h1>
+
+    <p class="message" th:text="${message}">Vaša narudžba je primljena i biće obrađena uskoro.</p>
+
+    <div class="order-summary">
+        <div class="summary-title">📋 Detalji Narudžbe</div>
+
+        <div class="summary-item">
+            <span class="summary-label">Broj Narudžbe:</span>
+            <span class="summary-value" th:text="'#' + ${order.id}">#123</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Kupac:</span>
+            <span class="summary-value" th:text="${order.customerName}">Ime Kupca</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Restoran:</span>
+            <span class="summary-value" th:text="${order.restaurantName}">Restoran</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Stavke:</span>
+            <span class="summary-value" th:text="${order.items}">Stavke</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Adresa:</span>
+            <span class="summary-value" th:text="${order.deliveryAddress}">Adresa</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Platforma:</span>
+            <span class="summary-value" th:text="${order.deliveryPlatform}">Platforma</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Ukupno:</span>
+            <span class="summary-value" th:text="${order.totalPrice} + ' KM'"
+                  style="font-size: 1.2em; color: #059669; font-weight: bold;">0.00 KM</span>
+        </div>
+
+        <div class="summary-item">
+            <span class="summary-label">Status:</span>
+            <span class="status-badge" th:text="${order.status}">PENDING</span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/orders" class="btn btn-primary">📦 Pogledaj Sve Narudžbe</a>
+        <a href="/restaurants" class="btn btn-secondary">🏠 Nazad na Restorane</a>
+    </div>
+</div>
+</body>
+</html>

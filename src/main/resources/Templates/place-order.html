@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Naruči Hranu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        nav a {
+            color: #667eea;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #764ba2;
+        }
+
+        .restaurant-info {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .restaurant-name {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .restaurant-details {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .platforms {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .platform-badge {
+            background: #e0e7ff;
+            color: #667eea;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .order-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1 th:text="${pageTitle}">Naruči Hranu</h1>
+        <p>Popunite formu za narudžbu</p>
+        <nav>
+            <a href="/restaurants">🏠 Restorani</a>
+            <a href="/orders">📦 Narudžbe</a>
+        </nav>
+    </header>
+
+    <div class="restaurant-info">
+        <div class="restaurant-name" th:text="${restaurant.name}">Naziv Restorana</div>
+        <div class="restaurant-details">
+            <p th:text="'🍽️ ' + ${restaurant.cuisineType}">Tip kuhinje</p>
+            <p th:text="'⭐ Ocjena: ' + ${restaurant.rating}">Ocjena</p>
+            <p th:text="'📍 ' + ${restaurant.address}">Adresa</p>
+        </div>
+        <div class="platforms">
+                <span class="platform-badge" th:each="platform : ${restaurant.deliveryPlatforms}"
+                      th:text="${platform}">Platforma</span>
+        </div>
+    </div>
+
+    <div class="order-form">
+        <h2 class="form-title">📝 Detalji Narudžbe</h2>
+
+        <form action="/orders/confirm" method="post">
+            <input type="hidden" name="restaurantId" th:value="${restaurant.id}">
+
+            <div class="form-group">
+                <label for="customerName">Vaše Ime <span class="required">*</span></label>
+                <input type="text" id="customerName" name="customerName"
+                       placeholder="Unesite vaše ime i prezime" required>
+            </div>
+
+            <div class="form-group">
+                <label for="items">Stavke Narudžbe <span class="required">*</span></label>
+                <textarea id="items" name="items"
+                          placeholder="Npr: Pizza Margherita, Coca Cola 0.5L, Tiramisu"
+                          required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="deliveryAddress">Adresa Dostave <span class="required">*</span></label>
+                <input type="text" id="deliveryAddress" name="deliveryAddress"
+                       placeholder="Unesite adresu za dostavu" required>
+            </div>
+
+            <div class="form-group">
+                <label for="deliveryPlatform">Platforma za Dostavu <span class="required">*</span></label>
+                <select id="deliveryPlatform" name="deliveryPlatform" required>
+                    <option value="">Izaberite platformu...</option>
+                    <option th:each="platform : ${restaurant.deliveryPlatforms}"
+                            th:value="${platform}"
+                            th:text="${platform}">Platforma</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="totalPrice">Ukupna Cijena (KM) <span class="required">*</span></label>
+                <input type="number" id="totalPrice" name="totalPrice"
+                       step="0.01" min="0" placeholder="0.00" required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                ✓ Potvrdi Narudžbu
+            </button>
+        </form>
+
+        <a href="/restaurants" class="back-link">← Nazad na restorane</a>
+    </div>
+</div>
+</body>
+</html>
