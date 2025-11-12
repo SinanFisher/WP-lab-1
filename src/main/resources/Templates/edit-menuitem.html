@@ -1,0 +1,8 @@
+<form th:action="@{/menuitems/update}" method="post" th:object="${menuItem}">
+  <input type="hidden" th:field="*{id}"/>
+  ...
+  <select name="restaurantId">
+    <option th:each="r: ${restaurants}" th:value="${r.id}"
+            th:text="${r.name}" th:selected="${r.id == menuItem.restaurant.id}"></option>
+  </select>
+</form>

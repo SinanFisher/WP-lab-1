@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>New Menu Item</title></head>
+<body>
+<h1>Add Menu Item</h1>
+<form th:action="@{/menuitems/save}" method="post" th:object="${menuItem}">
+  <label>Name: <input type="text" th:field="*{name}"/></label><br/>
+  <label>Price: <input type="number" step="0.01" th:field="*{price}"/></label><br/>
+  <label>Restaurant:
+    <select name="restaurantId">
+      <option th:each="r: ${restaurants}" th:value="${r.id}" th:text="${r.name}"></option>
+    </select>
+  </label><br/>
+  <button type="submit">Save</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Menu Items</title></head>
+<body>
+<h1>Menu Items</h1>
+<a href="/menuitems/new">Add new menu item</a>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Price</th><th>Restaurant</th><th>Actions</th></tr>
+  <tr th:each="item : ${menuItems}">
+    <td th:text="${item.id}">1</td>
+    <td th:text="${item.name}">Pizza</td>
+    <td th:text="${item.price}">9.99</td>
+    <td th:text="${item.restaurant != null ? item.restaurant.name : '-'}">Rest</td>
+    <td><a th:href="@{'/menuitems/edit/' + ${item.id}}">Edit</a></td>
+  </tr>
+</table>
+</body>
+</html>
